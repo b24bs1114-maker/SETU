@@ -1,262 +1,262 @@
-# SETU — सेतु
+SETU — सेतु
 
-**The bridge between a student's confusion and a teacher's insight.**
+The bridge between a student's confusion and a teacher's insight.
 
-SETU is an AI-powered, NCERT-aligned classroom learning system for Indian
-schools. A student asks a doubt in their own words; SETU diagnoses the
-misconception underneath it, explains the idea simply and **grounded in the
-textbook**, checks understanding, and gives a short set of practice. Every one of
-those moments becomes a signal on the teacher's dashboard — so a private
-confusion becomes, in real time, a class-level insight the teacher can act on.
+Live Prototype → oosc-frontend.vercel.app
 
-This repository is the **frontend** of SETU: the landing page and the two
-product surfaces, built to run a complete, believable demo with zero backend, and
-to swap onto the real backend without a rewrite.
+SETU is an AI-powered, NCERT-aligned classroom learning system for Indian schools. A student asks a doubt in their own words; SETU diagnoses the misconception underneath it, explains the idea simply and grounded in textbook content, checks understanding, and gives targeted practice. Those learning moments become signals on the teacher dashboard, turning private confusion into actionable classroom insight.
 
----
+Try SETU
 
-## The learning loop
+You have two ways to use the project:
 
-```
-student doubt
-   → diagnosis of the misconception
-   → simple, textbook-grounded explanation (+ citation)
-   → quick check
-   → 3 practice questions
-   → mastery update
-                        ↓  (each step emits a learning event)
-        teacher dashboard updates live
-   → class misconception patterns
-   → outbreak detection
-   → suggested intervention / exit ticket
-```
+Option 1 — Open the live prototype
 
-## The three surfaces
+No installation required.
 
-| Route | Who | What it does |
-| --- | --- | --- |
-| `/` | everyone | Landing page — the "bridge" thesis and the two entry points. |
-| `/learn` | students | The five-moment loop: ask → diagnosis → grounded explanation + quick check → three practice questions → exit ticket. |
-| `/class` | teachers | Live dashboard: class overview, misconception **outbreaks**, prioritised insights, a mastery **heat map**, per-student drawers, and a live activity feed. |
+Open SETU on Vercel →
 
-Both product surfaces are fully bilingual (English / हिंदी) and ship with a
-**demo mode** that drives the whole experience from deterministic mock data.
+Useful routes:
 
----
+/ — landing page
 
-## Tech stack
+/learn — student learning experience
 
-- **Next.js 14** (App Router) · **React 18** · **TypeScript 5** (strict)
-- **Tailwind CSS v3** with a centralised design-token layer
-- **shadcn/ui**-style primitives on **Radix UI**, variants via **CVA**
-- **lucide-react** icons · **Zustand** for light client state
-- **Supabase JS** — used **only** for realtime consumption on `/class`
-- **Playwright** for end-to-end tests
+/class — teacher dashboard
 
-Requires **Node ≥ 18.18**.
+Option 2 — Run SETU locally
 
----
+Requires Node.js ≥ 18.18.
 
-## Getting started
+# 1. Clone
+git clone https://github.com/b24bs1114-maker/SETU.git
+cd SETU
 
-```bash
-# 1. install dependencies
+# 2. Install dependencies
 npm install
 
-# 2. set up your environment
-cp .env.example .env.local        # defaults to demo mode — works with no backend
+# 3. Create local environment
+cp .env.example .env.local
 
-# 3. run the app
-npm run dev                       # http://localhost:3000
-```
+# 4. Start the app
+npm run dev
 
-Because `.env.example` sets `NEXT_PUBLIC_DEMO_MODE=true`, the app runs the full
-demo out of the box — no backend, no API keys, no network.
+Then open:
 
-### Scripts
+http://localhost:3000
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the dev server. |
-| `npm run build` | Production build. |
-| `npm run start` | Serve the production build. |
-| `npm run lint` | ESLint (`next lint`). |
-| `npm run typecheck` | `tsc --noEmit` — strict type check, emits nothing. |
-| `npm test` | Run the Playwright E2E suite (headless). |
-| `npm run test:ui` | Playwright's interactive UI runner. |
-| `npm run test:headed` | Run the suite in a visible browser. |
-| `npm run e2e:install` | Download Playwright's browser binaries (first run only). |
+The default .env.example configuration runs SETU in demo mode, so the complete prototype can be explored without a backend API key.
 
-Before pushing, the useful gate is: `npm run typecheck && npm run lint && npm test`.
+The Learning Loop
 
----
+Student doubt
+    ↓
+Misconception diagnosis
+    ↓
+Simple, textbook-grounded explanation + citation
+    ↓
+Quick Check
+    ↓
+3 adaptive practice questions
+    ↓
+Mastery update
+    ↓
+Learning event
+    ↓
+Teacher dashboard
+    ↓
+Class misconception patterns
+    ↓
+Outbreak detection
+    ↓
+Suggested intervention / exit ticket
 
-## Demo mode & environment
+The Three Surfaces
 
-SETU is built so the entire product works **without a live backend**. The
-`lib/config.ts` `isDemoMode()` flag routes every data call to the mock backend
-(`lib/mock`) and a scripted realtime stream.
+Route
 
-All configuration lives in `.env.local` (copy from `.env.example`):
+Who
 
-| Variable | Exposed to browser? | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_DEMO_MODE` | yes | `"true"` runs the deterministic demo + mock API. Set `"false"` once real endpoints are wired. |
-| `NEXT_PUBLIC_API_BASE_URL` | yes | Base URL for the backend API. Empty ⇒ same-origin `/api/*`. |
-| `SETU_API_PROXY_TARGET` | **no** (server only) | If set, `next.config.mjs` rewrites `/api/*` to this origin for integration. |
-| `NEXT_PUBLIC_SUPABASE_URL` | yes | Supabase project URL (realtime on `/class`). |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Supabase **anon** key — safe for the browser. |
+What it does
 
-### 🔒 Security — non-negotiable
+/
 
-- **Only `NEXT_PUBLIC_*` variables reach the browser.** Everything else stays
-  server-side.
-- **Never** put a Supabase `service_role` key, an AI/model key, or any backend
-  secret in a `NEXT_PUBLIC_*` variable, in client code, or in `.env.example`.
-  Those live on the backend only.
-- The frontend **never** trusts itself for authorisation. Any auth-sensitive
-  operation (sending an exit ticket, mutating student data) is owned and
-  enforced by the backend; the UI only *previews* such actions in demo mode.
-- `.env.local` is git-ignored. Keep it that way.
+Everyone
 
----
+Introduces the SETU bridge and entry points
 
-## Project structure
+/learn
 
-```
-app/                     # Next.js App Router
-  page.tsx               #   /        landing
-  learn/                 #   /learn   student loop  (page.tsx → LearnFlow client orchestrator)
-  class/                 #   /class   teacher dash  (page.tsx → ClassDashboard client orchestrator)
-  layout.tsx, globals.css
+Students
+
+Ask → diagnosis → grounded explanation → Quick Check → 3 practice questions → mastery
+
+/class
+
+Teachers
+
+Class overview, misconception outbreaks, prioritised insights, mastery heat map, student details, and live activity
+
+Both product surfaces support English / हिंदी.
+
+Why SETU?
+
+SETU focuses on the misconception behind a student's question rather than only producing an answer.
+
+A typical interaction looks like:
+
+Student: "Do plants get food from soil?"
+        ↓
+SETU identifies the likely misconception
+        ↓
+Explains photosynthesis in simple language
+        ↓
+Grounds the explanation in textbook/NCERT material
+        ↓
+Checks understanding
+        ↓
+Creates targeted practice
+        ↓
+Updates mastery
+        ↓
+Surfaces the learning signal to the teacher
+
+Tech Stack
+
+Next.js 14 — App Router
+
+React 18
+
+TypeScript 5 — strict mode
+
+Tailwind CSS v3
+
+Radix UI / shadcn-style primitives
+
+lucide-react
+
+Zustand
+
+Supabase JS — realtime consumption
+
+Playwright — end-to-end tests
+
+Project Structure
+
+app/
+  page.tsx                 # /
+  learn/                   # /learn
+  class/                   # /class
+  api/                     # server-side API routes
 
 components/
-  layout/                # Container, Section, SiteHeader, SiteFooter
-  ui/                    # 14 shadcn/Radix primitives (button, card, dialog, sheet, …)
-  setu/                  # 15 domain components (DiagnosisCard, PracticeDrill, HeatMap,
-                         #   OutbreakCard, LiveActivityFeed, CitationChip/Drawer, …)
+  layout/                  # shared layout
+  setu/                    # SETU domain components
+  ui/                      # UI primitives
 
 lib/
-  types/                 # shared TS contracts — the frontend/backend boundary
-                         #   domain.ts · api.ts · realtime.ts · views.ts · index.ts (barrel)
-  mock/                  # demo backend: data.ts · content.ts · api.ts · demo.ts
-  api/                   # client.ts (setuApi — the single UI data surface) · realtime.ts
-  hooks/                 # useLanguage.ts
-  config.ts · fonts.ts · utils.ts
+  ai/                      # AI providers and generation
+  api/                     # frontend API client + realtime
+  data/                    # taxonomy / textbook data
+  db/                      # database access
+  mock/                    # deterministic demo mode
+  server/                  # backend-for-frontend adapters
+  types/                   # shared contracts
+  mastery.ts               # mastery logic
 
-styles/tokens.css        # design tokens (colour, type, spacing)
-e2e/                     # Playwright suite (see e2e/README.md); config at repo root
-```
+supabase/
+  migrations/              # database schema
 
-Route pattern: each `app/<route>/page.tsx` is a server component that delegates
-to a `"use client"` **orchestrator** (`LearnFlow`, `ClassDashboard`). The
-`components/setu` layer stays presentational and controlled.
+Demo Mode
 
----
+SETU can run as a deterministic demo without a live backend.
 
-## Architecture: designed for a clean backend swap
+.env.example defaults to:
 
-This is a two-developer project with a **strict split**: this repo owns the
-frontend (UI/UX, design system, the three surfaces, client state, realtime UI,
-accessibility, tests). The backend owns everything else — database, API routes,
-diagnosis, grounded explanations, practice/mastery/insight/outbreak/exit-ticket
-generation, and the realtime backend.
+NEXT_PUBLIC_DEMO_MODE=true
 
-The seam between them is a set of **typed contracts** in `lib/types`:
+Demo mode uses the local mock/data layer so judges can explore the full product without external API keys.
 
-- `domain.ts` — nouns & enums (Language, MasteryState, Subject, Citation,
-  Concept, Misconception, Student, Classroom …).
-- `api.ts` — the student-loop endpoints (diagnose / tutor / practice /
-  exit-ticket) and the `ApiResult<T>` normalisation envelope.
-  `PRACTICE_QUESTION_COUNT = 3`.
-- `realtime.ts` — the `LearningEvent` union and analytics aggregates
-  (mastery, insights, outbreaks + suggested actions).
-- `views.ts` — **frontend-only** view-models composed from backend data.
+Environment Variables
 
-The **mock backend** (`lib/mock`) satisfies these exact interfaces, so moving
-from demo to real is a *swap, not a rewrite*: `setuApi` (`lib/api/client.ts`) is
-the single data surface the UI calls, and `isDemoMode()` decides whether it hits
-the mock or a real `fetch`. The realtime source has the same swap seam
-(`lib/api/realtime.ts`); in real mode it stays **inert** until the Supabase
-channel contract is confirmed, rather than fabricating one.
+Copy .env.example to .env.local.
 
-Expected backend endpoints: `/api/diagnose`, `/api/tutor`, `/api/practice`,
-`/api/events`, `/api/exit-ticket`.
+Important:
 
----
+NEXT_PUBLIC_DEMO_MODE=true
+NEXT_PUBLIC_API_BASE_URL=
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
 
-## Design, accessibility & i18n
+Only NEXT_PUBLIC_* variables are safe for browser exposure.
 
-- **"The Bridge"** visual language: a blackboard-green primary (teacher),
-  marigold accent (student), terracotta for outbreaks. Colour is **never**
-  load-bearing — status is always colour **+** icon **+** label **+** text.
-- Targets **WCAG AA**; honours `prefers-reduced-motion`; keyboard- and
-  screen-reader-friendly (focus management, ARIA roles, `sr-only` labels).
-- Fully bilingual **English / हिंदी**. Generated content arrives already
-  localised from the backend; the frontend never machine-translates. Static UI
-  labels carry optional Hindi companion fields.
+Never commit:
 
----
+.env.local
 
-## Testing
+Supabase service_role keys
 
-End-to-end tests run the real UI in demo mode, fully offline and deterministic.
-See **[`e2e/README.md`](e2e/README.md)** for details and conventions.
+AI/model API keys
 
-```bash
-npm install && npm run e2e:install   # first time only
+other server-side secrets
+
+For production backend configuration, keep private secrets server-side.
+
+Development Scripts
+
+npm run dev
+npm run build
+npm run start
+npm run lint
+npm run typecheck
 npm test
-```
 
----
+Recommended pre-push check:
 
-## Hard rules (why the UI behaves the way it does)
+npm run typecheck && npm run lint && npm test
 
-These are product invariants, not style preferences:
+Testing
 
-- **Never fabricate.** Citations, page numbers, textbook sources, mastery
-  values, confidence values, and student analytics only ever come from the
-  backend. If a contract lacks a field, the UI degrades honestly (e.g. drops the
-  confidence indicator) — it never invents data.
-- **Never leak implementation.** Product UI never exposes AI/impl terms (model,
-  prompt, token, embedding, "API", etc.). Failures read as human-friendly copy.
-- **Exactly three** practice questions (`PRACTICE_QUESTION_COUNT = 3`).
-- **Every SETU feature is load-bearing** and stays: Hindi support, citations,
-  practice, mastery, realtime, misconception visualisation, outbreak UI, exit
-  ticket, demo mode.
-- **Frontend owns no backend logic** and invents no response shapes. Gaps are
-  raised as *FRONTEND BLOCKER* questions (below), not papered over.
+The Playwright suite covers the major product flows in deterministic demo mode.
 
----
+npm install
+npm run e2e:install
+npm test
 
-## Open FRONTEND BLOCKERs (confirm with backend before real wiring)
+Hackathon
 
-The mock encodes the frontend's *proposed* contracts. Confirm these before
-turning off demo mode:
+Built for the OOSC 4.0 Hackathon — IIIT Allahabad.
 
-1. **Error wire shape** → currently mapped into `ApiError { code, message }`.
-2. **`DiagnosisResponse.confidence`** assumed `0..1`; if unavailable the UI drops
-   the confidence indicator (never fakes it).
-3. **Exit-ticket flow** — teacher-pushed vs student-pulled, and how responses are
-   collected/aggregated back to the teacher.
-4. **Realtime wiring** — exact Supabase channel/table name, event `type` strings,
-   and each event's payload. Real-mode realtime is inert until confirmed.
-5. **`GET /api/events`** — pagination (cursor vs since-timestamp) and whether it
-   matches the live-channel shape.
-6. **Dashboard snapshot** — assumed `POST /api/class/dashboard` (not in the
-   original endpoint list); confirm path/method, or whether the dashboard
-   composes from separate calls.
-7. **`SUGGESTED_ACTION_KINDS`** vocab (exit_ticket / reteach / group_practice /
-   review_concept).
-8. **Practice submission** — assumed `POST /api/practice/submit`; confirm sub-path
-   vs body variant vs event post.
+Problem focus
 
----
+AI for Equitable Education Access
 
-*SETU — building the bridge from one student's confusion to the whole class's
-understanding.*
+SETU addresses:
 
+doubt resolution
 
-## SETU Combined Project
+personalized learning
 
-Frontend and backend files are combined in this Next.js project. The original frontend types remain intact; backend contracts are preserved in `lib/types/backend.ts` to avoid destructive overwrites. Backend API, AI, DB, data, mastery, validation and Supabase migrations are included.
+grounded educational content
+
+language access
+
+adaptive practice
+
+teacher-facing learning insights
+
+Team
+
+Daksh Jain — Team Leader / Product & Full-Stack
+
+Suyash — Full-Stack / Product
+
+Dev Vyas — Full-Stack / AI
+
+Repository
+
+GitHub: https://github.com/b24bs1114-maker/SETU
+
+Live Prototype: https://oosc-frontend.vercel.app/
+
+SETU — building the bridge from one student's confusion to the whole class's understanding.
