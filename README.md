@@ -1,262 +1,321 @@
-SETU — सेतु
+<div align="center">
 
-The bridge between a student's confusion and a teacher's insight.
+# SETU — सेतु
 
-Live Prototype → oosc-frontend.vercel.app
+### **The bridge between a student's confusion and a teacher's insight.**
 
-SETU is an AI-powered, NCERT-aligned classroom learning system for Indian schools. A student asks a doubt in their own words; SETU diagnoses the misconception underneath it, explains the idea simply and grounded in textbook content, checks understanding, and gives targeted practice. Those learning moments become signals on the teacher dashboard, turning private confusion into actionable classroom insight.
+**AI-powered · NCERT-aligned · Personalized learning · Teacher intelligence**
 
-Try SETU
+[![Live Prototype](https://img.shields.io/badge/Live%20Prototype-Vercel-black?style=for-the-badge&logo=vercel)](https://oosc-frontend.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/b24bs1114-maker/SETU)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 
-You have two ways to use the project:
+</div>
 
-Option 1 — Open the live prototype
+---
 
-No installation required.
+## ✦ What is SETU?
 
-Open SETU on Vercel →
+SETU is an AI-powered classroom learning system built around a simple idea:
+
+> **A student's private confusion should become meaningful, actionable learning insight.**
+
+A student asks a doubt in their own words. SETU works through the learning loop:
+
+**Doubt → Misconception → Grounded Explanation → Quick Check → Practice → Mastery → Teacher Insight**
+
+The student gets personalized support.  
+The teacher gets a clearer picture of **who is struggling, what they misunderstand, and what to do next**.
+
+---
+
+## 🚀 Try SETU
+
+### Option 1 — Open the live prototype
+
+**No installation required.**
+
+👉 **[Open the live SETU prototype](https://oosc-frontend.vercel.app/)**
 
 Useful routes:
 
-/ — landing page
+| Route | Experience |
+|---|---|
+| `/` | Product landing page |
+| `/learn` | Student learning journey |
+| `/class` | Teacher classroom intelligence |
 
-/learn — student learning experience
+### Option 2 — Run it locally
 
-/class — teacher dashboard
+**Requirement:** Node.js **≥ 18.18**
 
-Option 2 — Run SETU locally
-
-Requires Node.js ≥ 18.18.
-
-# 1. Clone
+```bash
 git clone https://github.com/b24bs1114-maker/SETU.git
 cd SETU
-
-# 2. Install dependencies
 npm install
-
-# 3. Create local environment
 cp .env.example .env.local
-
-# 4. Start the app
 npm run dev
+```
 
 Then open:
 
-http://localhost:3000
+**http://localhost:3000**
 
-The default .env.example configuration runs SETU in demo mode, so the complete prototype can be explored without a backend API key.
+> **Demo mode works out of the box.**  
+> The default `.env.example` configuration lets you explore the complete prototype without external API keys.
 
-The Learning Loop
+---
 
-Student doubt
-    ↓
-Misconception diagnosis
-    ↓
-Simple, textbook-grounded explanation + citation
-    ↓
-Quick Check
-    ↓
-3 adaptive practice questions
-    ↓
-Mastery update
-    ↓
-Learning event
-    ↓
-Teacher dashboard
-    ↓
-Class misconception patterns
-    ↓
-Outbreak detection
-    ↓
-Suggested intervention / exit ticket
+## 🧠 The SETU Learning Loop
 
-The Three Surfaces
+```text
+┌─────────────────┐
+│  Student Doubt  │
+└────────┬────────┘
+         ↓
+┌──────────────────────┐
+│ Misconception        │
+│ Diagnosis            │
+└────────┬─────────────┘
+         ↓
+┌──────────────────────┐
+│ Grounded Explanation │
+│ + Citation           │
+└────────┬─────────────┘
+         ↓
+┌──────────────────────┐
+│     Quick Check      │
+└────────┬─────────────┘
+         ↓
+┌──────────────────────┐
+│  3 Adaptive Practice │
+│ Recognition →        │
+│ Contrast →           │
+│ Application          │
+└────────┬─────────────┘
+         ↓
+┌──────────────────────┐
+│       Mastery        │
+└────────┬─────────────┘
+         ↓
+┌──────────────────────┐
+│   Teacher Insight    │
+│   → Intervention     │
+└──────────────────────┘
+```
 
-Route
+---
 
-Who
+## 🎓 Two Experiences, One System
 
-What it does
+### 👩‍🎓 Student — `/learn`
 
-/
+SETU is designed to feel like a guided learning journey rather than a generic chatbot.
 
-Everyone
+- Ask a natural-language doubt
+- Detect the underlying misconception
+- Explain the concept at the right level
+- Ground the explanation in textbook / NCERT content
+- Show a source citation
+- Check understanding
+- Deliver **exactly 3** targeted practice questions
+- Move through **Recognition → Contrast → Application**
+- Update the student's mastery state
+- Support **English / हिंदी**
 
-Introduces the SETU bridge and entry points
+### 👨‍🏫 Teacher — `/class`
 
-/learn
+The teacher side turns individual learning interactions into classroom intelligence.
 
-Students
+- Class-level mastery
+- Misconception patterns
+- Outbreak detection
+- Student drill-down
+- Prioritized insights
+- Learning activity
+- Suggested intervention
+- Realtime updates where implemented
+- Exit-ticket workflow where implemented
 
-Ask → diagnosis → grounded explanation → Quick Check → 3 practice questions → mastery
+The dashboard is designed around four questions:
 
-/class
+> **Who needs help?**  
+> **What are they struggling with?**  
+> **Why are they struggling?**  
+> **What should the teacher do next?**
 
-Teachers
+---
 
-Class overview, misconception outbreaks, prioritised insights, mastery heat map, student details, and live activity
+## 🔍 Why SETU is Different
 
-Both product surfaces support English / हिंदी.
+Most learning tools stop at:
 
-Why SETU?
+**Question → Answer**
 
-SETU focuses on the misconception behind a student's question rather than only producing an answer.
+SETU goes further:
 
-A typical interaction looks like:
+**Question → Misconception → Explanation → Evidence → Practice → Mastery → Teacher Action**
 
-Student: "Do plants get food from soil?"
-        ↓
-SETU identifies the likely misconception
-        ↓
-Explains photosynthesis in simple language
-        ↓
-Grounds the explanation in textbook/NCERT material
-        ↓
-Checks understanding
-        ↓
-Creates targeted practice
-        ↓
-Updates mastery
-        ↓
-Surfaces the learning signal to the teacher
+The core idea is simple:
 
-Tech Stack
+> **SETU doesn't just answer the question. It identifies what the student misunderstood.**
 
-Next.js 14 — App Router
+---
 
-React 18
+## 🛠️ Tech Stack
 
-TypeScript 5 — strict mode
+| Layer | Technology |
+|---|---|
+| Frontend | **Next.js 14 · React 18 · TypeScript 5** |
+| Styling | **Tailwind CSS v3 · Design tokens** |
+| UI | **Radix UI / shadcn-style primitives** |
+| Icons | **lucide-react** |
+| Client state | **Zustand** |
+| Data / Realtime | **Supabase JS** |
+| Testing | **Playwright** |
 
-Tailwind CSS v3
+---
 
-Radix UI / shadcn-style primitives
+## 🗂️ Project Structure
 
-lucide-react
+```text
+SETU/
+├── app/
+│   ├── page.tsx                 # Landing page
+│   ├── learn/                   # Student experience
+│   ├── class/                   # Teacher dashboard
+│   └── api/                    # Server-side API routes
+│
+├── components/
+│   ├── layout/                  # Shared layout
+│   ├── setu/                    # SETU domain components
+│   └── ui/                      # UI primitives
+│
+├── lib/
+│   ├── ai/                      # AI providers + generation
+│   ├── api/                     # API client + realtime
+│   ├── data/                    # Taxonomy / textbook data
+│   ├── db/                      # Database access
+│   ├── mock/                    # Deterministic demo mode
+│   ├── server/                  # Backend-for-frontend adapters
+│   ├── types/                   # Shared contracts
+│   └── mastery.ts               # Mastery logic
+│
+├── supabase/
+│   └── migrations/              # Database schema
+│
+├── e2e/                         # Playwright tests
+├── package.json
+└── README.md
+```
 
-Zustand
+---
 
-Supabase JS — realtime consumption
+## ⚡ Demo Mode
 
-Playwright — end-to-end tests
+SETU includes a deterministic demo mode so the prototype remains usable without external AI keys or a live backend.
 
-Project Structure
+Default:
 
-app/
-  page.tsx                 # /
-  learn/                   # /learn
-  class/                   # /class
-  api/                     # server-side API routes
-
-components/
-  layout/                  # shared layout
-  setu/                    # SETU domain components
-  ui/                      # UI primitives
-
-lib/
-  ai/                      # AI providers and generation
-  api/                     # frontend API client + realtime
-  data/                    # taxonomy / textbook data
-  db/                      # database access
-  mock/                    # deterministic demo mode
-  server/                  # backend-for-frontend adapters
-  types/                   # shared contracts
-  mastery.ts               # mastery logic
-
-supabase/
-  migrations/              # database schema
-
-Demo Mode
-
-SETU can run as a deterministic demo without a live backend.
-
-.env.example defaults to:
-
+```env
 NEXT_PUBLIC_DEMO_MODE=true
+```
 
-Demo mode uses the local mock/data layer so judges can explore the full product without external API keys.
+This lets judges explore the core learning experience immediately.
 
-Environment Variables
+---
 
-Copy .env.example to .env.local.
+## 🔐 Environment Variables
 
-Important:
+Create your local environment:
 
+```bash
+cp .env.example .env.local
+```
+
+Common variables:
+
+```env
 NEXT_PUBLIC_DEMO_MODE=true
 NEXT_PUBLIC_API_BASE_URL=
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```
 
-Only NEXT_PUBLIC_* variables are safe for browser exposure.
+### Security
 
-Never commit:
+**Never commit `.env.local`.**
 
-.env.local
+Never expose:
 
-Supabase service_role keys
+- Supabase `service_role` keys
+- AI/model API keys
+- Other server-side secrets
 
-AI/model API keys
+Only intentionally public `NEXT_PUBLIC_*` variables should reach the browser.
 
-other server-side secrets
+---
 
-For production backend configuration, keep private secrets server-side.
+## 🧪 Development & Testing
 
-Development Scripts
-
+```bash
 npm run dev
 npm run build
 npm run start
 npm run lint
 npm run typecheck
 npm test
+```
 
-Recommended pre-push check:
+Recommended pre-push gate:
 
+```bash
 npm run typecheck && npm run lint && npm test
+```
 
-Testing
+For first-time Playwright setup:
 
-The Playwright suite covers the major product flows in deterministic demo mode.
-
-npm install
+```bash
 npm run e2e:install
 npm test
+```
 
-Hackathon
+---
 
-Built for the OOSC 4.0 Hackathon — IIIT Allahabad.
+## 🏆 OOSC 4.0 Hackathon
 
-Problem focus
+**Problem area:** AI for Equitable Education Access
 
-AI for Equitable Education Access
+SETU directly addresses:
 
-SETU addresses:
+- Doubt resolution
+- Personalized learning
+- Grounded educational content
+- Language access
+- Adaptive practice
+- Teacher-facing learning insights
 
-doubt resolution
+### Team Catalyst
 
-personalized learning
+| Member | Role |
+|---|---|
+| **Daksh Jain** | Team Leader · Product & Full-Stack |
+| **Suyash** | Full-Stack · Product |
+| **Dev Vyas** | Full-Stack · AI |
 
-grounded educational content
+---
 
-language access
+## 🔗 Links
 
-adaptive practice
+- 🌐 **Live Prototype:** https://oosc-frontend.vercel.app/
+- 💻 **GitHub:** https://github.com/b24bs1114-maker/SETU
 
-teacher-facing learning insights
+---
 
-Team
+<div align="center">
 
-Daksh Jain — Team Leader / Product & Full-Stack
+### **SETU**
+**Building the bridge from one student's confusion to the whole class's understanding.**
 
-Suyash — Full-Stack / Product
-
-Dev Vyas — Full-Stack / AI
-
-Repository
-
-GitHub: https://github.com/b24bs1114-maker/SETU
-
-Live Prototype: https://oosc-frontend.vercel.app/
-
-SETU — building the bridge from one student's confusion to the whole class's understanding.
+</div>
